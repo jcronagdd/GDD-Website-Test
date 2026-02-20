@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | GDD Documentation Services Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navy-bg { background-color: #001f3f; }
+        .navy-text { color: #001f3f; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white border-b border-gray-200 py-4 px-6 md:px-12 flex justify-between items-center shadow-sm">
+        <div class="flex items-center space-x-2">
+            <a href="index.html" class="flex items-center">
+                <div class="w-10 h-10 navy-bg flex items-center justify-center rounded-lg mr-3">
+                    <i class="fas fa-file-shield text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold navy-text tracking-tight uppercase">GDD Services</span>
+            </a>
+        </div>
+        <div class="hidden md:flex space-x-8 font-semibold text-xs uppercase tracking-wider navy-text">
+            <a href="about.html" class="hover:text-blue-600 transition">Who We Are</a>
+            <a href="services.html" class="hover:text-blue-600 transition">What We Do</a>
+            <a href="reach.html" class="hover:text-blue-600 transition">Our Reach</a>
+            <a href="clientele.html" class="hover:text-blue-600 transition">Clientele</a>
+            <a href="gallery.html" class="text-blue-600 transition">Gallery</a>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 navy-bg text-white text-center">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover opacity-20">
+        </div>
+        <div class="relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold uppercase tracking-tight">Our Gallery</h1>
+            <div class="w-20 h-1 bg-blue-500 mx-auto mt-4"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-6 py-16 md:px-12">
+        <!-- Gallery Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Item 1 -->
+            <div class="relative group overflow-hidden rounded-lg aspect-square">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span class="text-white font-bold uppercase tracking-widest">Office Operations</span>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="relative group overflow-hidden rounded-lg aspect-square">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span class="text-white font-bold uppercase tracking-widest">Team Briefings</span>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="relative group overflow-hidden rounded-lg aspect-square">
+                <img src="https://images.unsplash.com/photo-1454165833767-027ffea9e78b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span class="text-white font-bold uppercase tracking-widest">Client Meetings</span>
+                </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="relative group overflow-hidden rounded-lg aspect-square">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span class="text-white font-bold uppercase tracking-widest">Document Security</span>
+                </div>
+            </div>
+            <!-- Item 5 -->
+            <div class="relative group overflow-hidden rounded-lg aspect-square">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span class="text-white font-bold uppercase tracking-widest">Corporate HQ</span>
+                </div>
+            </div>
+            <!-- Item 6 -->
+            <div class="relative group overflow-hidden rounded-lg aspect-square">
+                <img src="https://images.unsplash.com/photo-1434626881859-194d67b2b86f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span class="text-white font-bold uppercase tracking-widest">Audit & Review</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="navy-bg text-white pt-12 pb-6 px-6 md:px-12 mt-auto">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 mb-8 border-b border-gray-700 pb-8">
+            <div>
+                <h4 class="font-bold mb-4 uppercase text-blue-400">GDD Services Inc.</h4>
+                <p class="text-gray-400 text-sm">Professional investigative and documentation solutions nationwide.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase">Contact</h4>
+                <p class="text-gray-400 text-sm">
+                    123 Corporate Plaza, Business Dist.<br>
+                    +1 (555) 000-1234<br>
+                    info@gddservices.inc
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase">Quick Links</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm text-gray-400">
+                    <a href="index.html" class="hover:text-white">Home</a>
+                    <a href="services.html" class="hover:text-white">Services</a>
+                    <a href="reach.html" class="hover:text-white">Reach</a>
+                    <a href="gallery.html" class="hover:text-white">Gallery</a>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-gray-500 text-xs uppercase tracking-widest">&copy; 2024 GDD Documentation Services Inc.</p>
+    </footer>
+
+</body>
+</html>

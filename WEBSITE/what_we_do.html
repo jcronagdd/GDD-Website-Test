@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What We Do | GDD Documentation Services Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navy-bg { background-color: #001f3f; }
+        .navy-text { color: #001f3f; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 bg-white border-b border-gray-200 py-4 px-6 md:px-12 flex justify-between items-center shadow-sm">
+        <div class="flex items-center space-x-2">
+            <a href="index.html" class="flex items-center">
+                <div class="w-10 h-10 navy-bg flex items-center justify-center rounded-lg mr-3">
+                    <i class="fas fa-file-shield text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold navy-text tracking-tight uppercase">GDD Services</span>
+            </a>
+        </div>
+        <div class="hidden md:flex space-x-8 font-semibold text-xs uppercase tracking-wider navy-text">
+            <a href="about.html" class="hover:text-blue-600 transition">Who We Are</a>
+            <a href="services.html" class="text-blue-600 transition">What We Do</a>
+            <a href="reach.html" class="hover:text-blue-600 transition">Our Reach</a>
+            <a href="clientele.html" class="hover:text-blue-600 transition">Clientele</a>
+            <a href="gallery.html" class="hover:text-blue-600 transition">Gallery</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="relative pt-32 pb-20 navy-bg text-white text-center">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover opacity-20">
+        </div>
+        <div class="relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold uppercase tracking-tight">What We Do</h1>
+            <div class="w-20 h-1 bg-blue-500 mx-auto mt-4"></div>
+        </div>
+    </header>
+
+    <!-- Services Grid -->
+    <main class="flex-grow container mx-auto px-6 py-16 md:px-12">
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Documentation -->
+            <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-blue-600">
+                <i class="fas fa-file-signature text-3xl text-blue-600 mb-4"></i>
+                <h3 class="text-xl font-bold navy-text mb-3 uppercase">Title & Documentation</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Facilitation of Title Transfers, Extra Judicial Settlements, and Registration of mortgage documents with the Register of Deeds.
+                </p>
+            </div>
+            <!-- Investigation -->
+            <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-blue-600">
+                <i class="fas fa-magnifying-glass-chart text-3xl text-blue-600 mb-4"></i>
+                <h3 class="text-xl font-bold navy-text mb-3 uppercase">Credit Investigation</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Comprehensive background verification and field investigations to support financial risk assessment and decision-making.
+                </p>
+            </div>
+            <!-- Asset Management -->
+            <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-blue-600">
+                <i class="fas fa-building-circle-check text-3xl text-blue-600 mb-4"></i>
+                <h3 class="text-xl font-bold navy-text mb-3 uppercase">Foreclosure Services</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Managing petitions for extra-judicial foreclosure of Real Estate and Chattel Mortgages including auction sale coordination.
+                </p>
+            </div>
+            <!-- Skip Tracing -->
+            <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-blue-600">
+                <i class="fas fa-user-secret text-3xl text-blue-600 mb-4"></i>
+                <h3 class="text-xl font-bold navy-text mb-3 uppercase">Skip Tracing</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Advanced techniques to locate individuals for legal service or collection purposes while maintaining strict confidentiality.
+                </p>
+            </div>
+            <!-- Collection -->
+            <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-blue-600">
+                <i class="fas fa-hand-holding-dollar text-3xl text-blue-600 mb-4"></i>
+                <h3 class="text-xl font-bold navy-text mb-3 uppercase">Collection Services</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Professional debt recovery solutions tailored for banks and financing companies with an emphasis on ethical practices.
+                </p>
+            </div>
+            <!-- Courier -->
+            <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-blue-600">
+                <i class="fas fa-truck-fast text-3xl text-blue-600 mb-4"></i>
+                <h3 class="text-xl font-bold navy-text mb-3 uppercase">Courier Services</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Secure and timely delivery of sensitive legal and corporate documents outsourced by leading financial institutions.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="navy-bg text-white pt-12 pb-6 px-6 md:px-12 mt-auto">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 mb-8 border-b border-gray-700 pb-8">
+            <div>
+                <h4 class="font-bold mb-4 uppercase text-blue-400">GDD Services Inc.</h4>
+                <p class="text-gray-400 text-sm">Professional investigative and documentation solutions nationwide.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase">Contact</h4>
+                <p class="text-gray-400 text-sm">
+                    123 Corporate Plaza, Business Dist.<br>
+                    +1 (555) 000-1234<br>
+                    info@gddservices.inc
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase">Quick Links</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm text-gray-400">
+                    <a href="index.html" class="hover:text-white">Home</a>
+                    <a href="services.html" class="hover:text-white">Services</a>
+                    <a href="reach.html" class="hover:text-white">Reach</a>
+                    <a href="gallery.html" class="hover:text-white">Gallery</a>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-gray-500 text-xs uppercase tracking-widest">&copy; 2024 GDD Documentation Services Inc.</p>
+    </footer>
+
+</body>
+</html>

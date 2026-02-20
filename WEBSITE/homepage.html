@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDD Services | Documentation • Investigation • Execution</title>
+    
+    <!-- Browser Tab Icon -->
+    <link rel="icon" type="image/png" href="GDD LOGO ONLY.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- HIDE SCROLLBAR --- */
+        html {
+            scrollbar-width: none; /* For Firefox */
+            -ms-overflow-style: none; /* For Internet Explorer and Edge */
+        }
+
+        html::-webkit-scrollbar {
+            display: none; /* For Chrome, Safari, and Opera */
+        }
+
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .navy-text, .nav-link { font-family: 'Montserrat', sans-serif; }
+
+        /* Smooth Scrolling */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        .navy-bg { background-color: #001f3f; }
+        .navy-text { color: #001f3f; }
+        .hero-overlay { background: rgba(0, 31, 63, 0.7); }
+        
+        #navbar { background-color: transparent; transition: all 0.5s ease; }
+        .nav-link { color: white; transition: all 0.4s ease; }
+        #nav-logo-container { opacity: 0; transform: translateY(15px) scale(0.7); transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        nav.scrolled { background-color: rgba(255, 255, 255, 0.98) !important; padding-top: 0.1rem !important; padding-bottom: 0.1rem !important; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+        nav.scrolled .nav-link { color: #001f3f !important; }
+        nav.scrolled #nav-logo-container { opacity: 1; transform: translateY(0) scale(1); }
+
+        #hero-logo { transition: all 0.6s ease; }
+        .hero-logo-hidden { opacity: 0; transform: scale(0.8) translateY(-30px); pointer-events: none; }
+
+        .reveal { opacity: 0; transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .pan-left { transform: translateX(-100px); }
+        .pan-right { transform: translateX(100px); }
+        .reveal.active { opacity: 1; transform: translateX(0); }
+
+        #parallax-img { will-change: transform; height: 140%; top: -20%; }
+        #overlay-bg { transform-origin: center; }
+
+        #message-overlay { transition: opacity 0.4s ease, visibility 0.4s; }
+        #overlay-bg { transform-origin: center; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        #overlay-content { transition: opacity 0.15s ease, transform 0.2s ease; }
+
+        input::placeholder { color: #cbd5e1; }
+
+        /* Active State for Side Nav Dots */
+.nav-dot.active .dot-inner {
+    background-color: #001f3f !important; /* Navy */
+    transform: scale(1.5);
+
+    
+}
+
+/* Make sure the line is visible but subtle */
+.navy-bg { background-color: #001f3f; }
+
+/* Tablet & Mobile Adjustments */
+@media (max-width: 1024px) {
+    /* Hide floating dots on tablets and phones to prevent overlap */
+    .fixed.right-6 { display: none !important; }
+}
+
+@media (max-width: 768px) {
+    /* Fluid typography for the Hero Title */
+    h1 { 
+        font-size: 2.25rem !important; /* Smaller for mobile */
+        line-height: 1.2 !important;
+    }
+    
+    /* Reduced section padding (The fix for your previous error) */
+    #visual-tagline { 
+        padding-top: 4rem !important; 
+        padding-bottom: 4rem !important; 
+    }
+}
+
+/* Mobile Menu Transition */
+#mobile-menu {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Change burger menu to Navy when navbar is white (scrolled) */
+nav.scrolled #mobile-menu-btn {
+    color: #001f3f !important;
+}
+
+/* Ensure the icon specifically turns navy */
+nav.scrolled #mobile-menu-btn i {
+    color: #001f3f !important;
+}
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <!-- Navigation -->
+<nav id="navbar" class="fixed top-0 w-full z-50 py-2 px-6 md:px-12 transition-all duration-500">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Desktop Menu Left -->
+        <div class="hidden md:flex flex-1 justify-end space-x-10 font-bold text-[11px] uppercase tracking-[0.2em] py-5">
+            <a href="who_we_are.html" class="nav-link hover:opacity-70 transition">Who We Are</a>
+            <a href="what_we_do.html" class="nav-link hover:opacity-70 transition">What We Do</a>
+            <a href="our_reach.html" class="nav-link hover:opacity-70 transition">Our Reach</a>
+        </div>
+
+        <!-- Logo -->
+        <div id="nav-logo-container" class="flex items-center mx-6 md:mx-12 h-16">
+            <a href="#" id="nav-logo-link" class="flex items-center">
+                <img src="GDD LOGO ONLY.png" alt="GDD Logo" class="h-10 md:h-12 w-auto object-contain">
+            </a>
+        </div>
+
+        <!-- Desktop Menu Right -->
+        <div class="hidden md:flex flex-1 justify-start space-x-14 font-bold text-[11px] uppercase tracking-[0.2em] py-5">
+            <a href="clientele.html" class="nav-link hover:opacity-70 transition">Clientele</a>
+            <a href="careers.html" class="nav-link hover:opacity-70 transition">Careers</a>
+            <a href="gallery.html" class="nav-link hover:opacity-70 transition">Gallery</a>
+        </div>
+
+        <!-- Mobile Burger Icon (Visible on Mobile only) -->
+        <div class="md:hidden flex items-center">
+            <button id="mobile-menu-btn" class="text-white text-2xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-[60] navy-bg flex flex-col items-center justify-center space-y-8 text-white -translate-y-full md:hidden">
+    <button id="close-mobile-menu" class="absolute top-8 right-8 text-3xl"><i class="fa-solid fa-xmark"></i></button>
+    <a href="who_we_are.html" class="text-xl font-bold uppercase tracking-widest">Who We Are</a>
+    <a href="what_we_do.html" class="text-xl font-bold uppercase tracking-widest">What We Do</a>
+    <a href="our_reach.html" class="text-xl font-bold uppercase tracking-widest">Our Reach</a>
+    <a href="clientele.html" class="text-xl font-bold uppercase tracking-widest">Clientele</a>
+    <a href="careers.html" class="text-xl font-bold uppercase tracking-widest">Careers</a>
+    <a href="gallery.html" class="text-xl font-bold uppercase tracking-widest">Gallery</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+    <!-- This makes it 2 columns on phone, 4 on desktop -->
+</div>
+<div class="reveal pan-right text-center md:text-left">
+    <!-- Added text-center to keep mobile tidy -->
+</div>
+    <!-- Hero -->
+    <header class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
+        <div class="absolute inset-0 z-0" id="parallax-container">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1920" class="w-full absolute object-cover" id="parallax-img">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 px-4 flex flex-col items-center">
+            <img 
+    src="https://image2url.com/r2/default/images/1771549791814-d967b201-ec8e-463d-8419-7797c82e3ef6.png" 
+    id="hero-logo" 
+    alt="GDD Logo Large" 
+    class="h-32 md:h-48 w-auto mb-8 drop-shadow-2xl"
+  >
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight uppercase leading-[1.1]">
+                <span class="block text-white">GDD Documentation</span>
+                <span class="block text-white opacity-90">Services Inc.</span>
+            </h1>
+            <div class="mt-4">
+                <a href="#services-section" id="explore-btn" class="border-2 border-white hover:bg-white hover:text-blue-900 text-white px-12 py-4 rounded-sm font-bold transition duration-300 tracking-[0.3em] text-xs">EXPLORE MORE</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Sections -->
+    <section id="visual-tagline" class="py-32 bg-white overflow-hidden border-b">
+       <!-- SECTION 1: DOCUMENTATION (Image Left) -->
+<div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal pan-left">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800" alt="Documentation" class="rounded-2xl shadow-2xl">
+        </div>
+        <div class="reveal pan-right">
+            <h2 class="text-4xl font-bold navy-text mb-6 uppercase tracking-tighter">Documentation</h2>
+            <p class="text-gray-600 text-lg leading-relaxed">Precision in every file. We facilitate Title Transfers and Mortgage registrations with meticulous attention to detail.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2: INVESTIGATION (Image Right) -->
+<div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal pan-left order-2 md:order-1">
+            <h2 class="text-4xl font-bold navy-text mb-6 uppercase tracking-tighter">Investigation</h2>
+            <p class="text-gray-600 text-lg leading-relaxed">Thorough Credit Investigation (CI) and Skip Tracing. We provide data-driven insights and background verification to help you make informed financial decisions.</p>
+        </div>
+        <div class="reveal pan-right order-1 md:order-2">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&q=80&w=800" alt="Credit Investigation and Verification" class="rounded-2xl shadow-2xl">
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 3: EXECUTION (Image Left) -->
+<div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal pan-left">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="Execution" class="rounded-2xl shadow-2xl">
+        </div>
+        <div class="reveal pan-right">
+            <h2 class="text-4xl font-bold navy-text mb-6 uppercase tracking-tighter">Execution</h2>
+            <p class="text-gray-600 text-lg leading-relaxed">Strategic Operational Services. From specialized collections to on-ground implementation, we turn complex processes into streamlined results with speed and efficiency.</p>
+        </div>
+    </div>
+</div>
+    </section>
+
+    <!-- Services -->
+    <section id="services-section" class="py-24 bg-gray-50 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 id="core-services-header" class="text-center text-3xl font-bold navy-text mb-12 tracking-widest uppercase">Our Core Services</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Service Cards -->
+                <div class="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-2xl transition duration-500">
+                    <div class="text-blue-600 text-5xl mb-4"><i class="fa-solid fa-file-contract"></i></div>
+                    <h3 class="font-bold navy-text uppercase text-xs">Title Documentation</h3>
+                </div>
+                <div class="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-2xl transition duration-500">
+                    <div class="text-blue-600 text-5xl mb-4"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h3 class="font-bold navy-text uppercase text-xs">Investigation</h3>
+                </div>
+                <div class="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-2xl transition duration-500">
+                    <div class="text-blue-600 text-5xl mb-4"><i class="fa-solid fa-house-circle-check"></i></div>
+                    <h3 class="font-bold navy-text uppercase text-xs">Appraisal</h3>
+                </div>
+                <div class="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-2xl transition duration-500">
+                    <div class="text-blue-600 text-5xl mb-4"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3 class="font-bold navy-text uppercase text-xs">Recovery</h3>
+                </div>
+            </div>
+            <div class="mt-16 text-center text-gray-700 font-medium tracking-wide">
+                Find out how to get started and 
+                <a href="services.html" id="home-learn-more" class="text-blue-600 font-bold hover:text-blue-800 transition ml-1 inline-flex items-center group">
+                    Learn more <span class="ml-2 group-hover:translate-x-1 transition-transform">🡆</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h2 class="text-2xl md:text-3xl font-extrabold navy-text tracking-tighter uppercase mb-8">Our team is ready to assist you</h2>
+            <button id="open-contact" class="navy-bg text-white px-10 py-4 rounded-sm font-bold tracking-[0.3em] text-xs uppercase hover:bg-blue-600 transition shadow-xl">Get in Touch</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="navy-bg text-white pt-16 pb-8 px-6 border-t border-blue-900">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 items-start">
+            <div class="space-y-4">
+                <h4 class="font-bold uppercase tracking-widest text-sm text-blue-400">Follow Us:</h4>
+                <div class="flex space-x-6 text-2xl">
+                    <a href="https://www.facebook.com/GDDDocumentationServicesInc" class="hover:text-blue-400 transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.linkedin.com/company/gdd-documentation-services-inc./about/" class="hover:text-blue-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="text-center"><p class="text-blue-400 font-bold tracking-widest text-lg">GDD DOCUMENTATION SERVICES INC.</p></div>
+            <div class="text-right space-y-4">
+                <p class="text-xs uppercase opacity-80">Copyrights @ All Rights Reserved 2024</p>
+                <a href="javascript:void(0)" id="privacy-link" class="inline-block text-[10px] uppercase tracking-widest border border-gray-600 px-4 py-2 hover:bg-white hover:text-navy-bg transition rounded">DATA PRIVACY NOTICE</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Privacy Overlay -->
+    <div id="message-overlay" class="fixed inset-0 z-[120] flex items-center justify-center pointer-events-none invisible opacity-0 transition-all duration-500">
+        <div id="overlay-bg" class="absolute inset-0 navy-bg scale-0 rounded-full transition-transform duration-700"></div>
+        <div id="overlay-content" class="relative z-10 max-w-2xl p-10 text-center translate-y-12 opacity-0">
+            <i class="fa-solid fa-shield-halved text-blue-400 text-5xl mb-6"></i>
+            <h2 class="text-white text-3xl font-bold uppercase mb-6">Data Privacy Notice</h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8 border-t border-blue-900 pt-6">GDD Documentation Services Inc. ensures that all personal information and documents are processed with strict confidentiality.</p>
+            <button id="close-overlay" class="px-10 py-3 border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white transition rounded-sm text-xs font-bold uppercase">Close Notice</button>
+        </div>
+    </div>
+
+    <!-- Enhanced Contact Modal -->
+<div id="contact-modal" class="fixed inset-0 z-[110] flex items-center justify-center pointer-events-none invisible opacity-0 transition-all duration-300">
+    <div id="contact-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300"></div>
+    
+    <div id="contact-content" class="relative z-10 bg-white w-full max-w-md mx-4 rounded-lg shadow-2xl overflow-hidden translate-y-12 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
+        
+        <!-- Header -->
+        <div class="p-4 border-b flex justify-between items-center bg-gray-50">
+            <h2 class="text-sm font-black navy-text uppercase tracking-widest">Contact Portal</h2>
+            <button id="close-contact" class="text-gray-400 hover:text-navy-text transition text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Body Content -->
+        <div class="overflow-y-auto p-6">
+            <div class="space-y-6">
+                <h3 class="text-xl font-black navy-text uppercase tracking-tighter text-center">Get In Touch</h3>
+                
+                <!-- UPDATED MAP: GDD Services Location with High Zoom -->
+                <div class="w-full h-48 bg-gray-200 border border-gray-100 rounded-md overflow-hidden shadow-inner">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d965.3626244199104!2d121.00004952843462!3d14.569988999147573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c99ce9945c63%3A0xaa6e49785b52d07!2sGDD%20Services!5e0!3m2!1sen!2sph!4v1708680000000!5m2!1sen!2sph" 
+                        class="w-full h-full border-0" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <!-- CONTACT DETAILS -->
+                <div class="space-y-4 px-2">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-green-50 rounded-full">
+                            <i class="fa-solid fa-phone-volume text-green-500 text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase text-gray-400 font-bold tracking-widest">Phone</p>
+                            <p class="text-base font-bold navy-text">8275 8640 / 8353 2829</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-purple-50 rounded-full">
+                            <i class="fa-brands fa-viber text-purple-600 text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase text-gray-400 font-bold tracking-widest">Viber</p>
+                            <p class="text-base font-bold navy-text">0908 8611 265</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded-full">
+                            <i class="fa-solid fa-envelope text-gray-900 text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase text-gray-400 font-bold tracking-widest">Email</p>
+                            <p class="text-base font-bold navy-text">mrkt@gddservice.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <button id="floating-back-to-top" class="fixed bottom-8 right-8 z-40 navy-bg text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center opacity-0 translate-y-10 pointer-events-none transition-all duration-500 hover:bg-blue-600">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+<!-- Floating Side Navigation -->
+<div class="fixed right-6 md:right-10 top-1/2 -translate-y-1/2 z-[100] flex flex-col items-center">
+    <!-- Vertical Line Background -->
+    <div class="absolute w-[2px] h-full bg-gray-300 -z-10"></div>
+    
+    <div class="flex flex-col space-y-12 relative">
+        <!-- Dot 1: Hero -->
+        <a href="#hero" class="nav-dot group relative flex items-center justify-center" data-section="hero">
+            <span class="absolute right-8 px-2 py-1 bg-navy-bg text-white text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity rounded-sm pointer-events-none whitespace-nowrap">GDD Services</span>
+            <div class="w-3 h-3 rounded-full bg-gray-300 border-2 border-white ring-1 ring-gray-300 transition-all duration-300 dot-inner"></div>
+        </a>
+
+        <!-- Dot 2: Documentation/Tagline -->
+        <a href="#visual-tagline" class="nav-dot group relative flex items-center justify-center" data-section="visual-tagline">
+            <span class="absolute right-8 px-2 py-1 bg-navy-bg text-white text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity rounded-sm pointer-events-none whitespace-nowrap">Our Services</span>
+            <div class="w-3 h-3 rounded-full bg-gray-300 border-2 border-white ring-1 ring-gray-300 transition-all duration-300 dot-inner"></div>
+        </a>
+
+        <!-- Dot 3: Core Services -->
+        <a href="#services-section" class="nav-dot group relative flex items-center justify-center" data-section="services-section">
+            <span class="absolute right-8 px-2 py-1 bg-navy-bg text-white text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity rounded-sm pointer-events-none whitespace-nowrap">Core Services</span>
+            <div class="w-3 h-3 rounded-full bg-gray-300 border-2 border-white ring-1 ring-gray-300 transition-all duration-300 dot-inner"></div>
+        </a>
+    </div>
+</div>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script> 
+    <script>
+        const lenis = new Lenis({ duration: 1.2, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Scroll States
+        window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    const heroLogo = document.getElementById('hero-logo');
+    const backToTopBtn = document.getElementById('floating-back-to-top'); // Get the button
+    let scrollY = window.scrollY;
+
+    // Navbar logic
+    if (scrollY > 150) { 
+        navbar.classList.add('scrolled'); 
+        heroLogo.classList.add('hero-logo-hidden'); 
+    } else { 
+        navbar.classList.remove('scrolled'); 
+        heroLogo.classList.remove('hero-logo-hidden'); 
+    }
+
+    // NEW: Back to Top Button Logic
+    // If we scroll down more than 300px, show the button
+    if (scrollY > 300) {
+        backToTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+        backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    } else {
+        backToTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+        backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    }
+
+    // Parallax logic
+    document.getElementById('parallax-img').style.transform = `translateY(${scrollY * 0.4}px)`;
+});
+
+        // Animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Smooth Scroll Links
+        document.getElementById('explore-btn').addEventListener('click', (e) => { e.preventDefault(); lenis.scrollTo('#services-section', { offset: -80 }); });
+        document.getElementById('home-learn-more').addEventListener('click', (e) => { e.preventDefault(); lenis.scrollTo('#core-services-header', { offset: -120 }); });
+        document.getElementById('nav-logo-link').addEventListener('click', (e) => { e.preventDefault(); lenis.scrollTo(0); });
+        document.getElementById('floating-back-to-top').addEventListener('click', () => lenis.scrollTo(0));
+
+        // Floating Button Observer
+        const backToTopBtn = document.getElementById('floating-back-to-top');
+        const taglineSection = document.getElementById('visual-tagline');
+        const btnObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) backToTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                else if (window.scrollY < taglineSection.offsetTop) backToTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            });
+        });
+        btnObserver.observe(taglineSection);
+
+        // Modals Logic (Privacy & Contact)
+        const toggleModal = (modal, bg, content, open) => {
+            if (open) { 
+                lenis.stop(); modal.classList.remove('invisible', 'pointer-events-none'); modal.classList.add('opacity-100');
+                if (bg) bg.classList.add('scale-[4]');
+                content.classList.remove('opacity-0', 'translate-y-12', 'translate-y-8'); content.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                content.classList.add('opacity-0', 'translate-y-8'); modal.classList.remove('opacity-100');
+                if (bg) bg.classList.remove('scale-[4]');
+                setTimeout(() => { modal.classList.add('invisible', 'pointer-events-none'); lenis.start(); }, 400);
+            }
+        };
+
+        document.getElementById('privacy-link').addEventListener('click', () => toggleModal(document.getElementById('message-overlay'), document.getElementById('overlay-bg'), document.getElementById('overlay-content'), true));
+        document.getElementById('close-overlay').addEventListener('click', () => toggleModal(document.getElementById('message-overlay'), document.getElementById('overlay-bg'), document.getElementById('overlay-content'), false));
+        document.getElementById('open-contact').addEventListener('click', () => toggleModal(document.getElementById('contact-modal'), null, document.getElementById('contact-content'), true));
+        document.getElementById('close-contact').addEventListener('click', () => toggleModal(document.getElementById('contact-modal'), null, document.getElementById('contact-content'), false));
+
+
+        // 1. Smooth Scroll for Dots
+document.querySelectorAll('.nav-dot').forEach(dot => {
+    dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = dot.getAttribute('href');
+        lenis.scrollTo(targetId, { offset: -50 });
+    });
+});
+
+// 2. Scroll Spy Logic
+const sections = ['hero', 'visual-tagline', 'services-section'];
+const navDots = document.querySelectorAll('.nav-dot');
+
+const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.5 // Highlight when 50% of section is visible
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            navDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('data-section') === entry.target.id) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+    });
+}, observerOptions);
+
+// Tell the observer which sections to watch
+// Note: Make sure your <header> has id="hero"
+document.querySelector('header').id = 'hero'; 
+sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+});
+
+// Mobile Menu Logic
+const mobileBtn = document.getElementById('mobile-menu-btn');
+const closeMobileBtn = document.getElementById('close-mobile-menu');
+const mobileMenu = document.getElementById('mobile-menu');
+
+mobileBtn.onclick = () => {
+    mobileMenu.classList.remove('-translate-y-full');
+    lenis.stop(); // Stop background scrolling
+};
+
+closeMobileBtn.onclick = () => {
+    mobileMenu.classList.add('-translate-y-full');
+    lenis.start(); // Resume scrolling
+};
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('#mobile-menu a').forEach(link => {
+    link.onclick = () => {
+        mobileMenu.classList.add('-translate-y-full');
+        lenis.start();
+    };
+});
+    </script>
+</body>
+</html>

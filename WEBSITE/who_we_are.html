@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who We Are | GDD Documentation Services Inc.</title>
+    
+    <!-- Browser Tab Icon -->
+    <link rel="icon" type="image/png" href="GDD LOGO ONLY.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .navy-text, .nav-link { font-family: 'Montserrat', sans-serif; }
+
+        .navy-bg { background-color: #001f3f; }
+        .navy-text { color: #001f3f; }
+
+        /* --- NAVBAR: LOGO ALWAYS VISIBLE --- */
+        #navbar { background-color: transparent; transition: all 0.5s ease; }
+        .nav-link { color: white; transition: all 0.4s ease; }
+        
+        #nav-logo-container { 
+            opacity: 1; 
+            transform: translateY(0) scale(1); 
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+        }
+
+        nav.scrolled { 
+            background-color: rgba(255, 255, 255, 0.98) !important; 
+            padding-top: 0.1rem !important; 
+            padding-bottom: 0.1rem !important; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); 
+        }
+        nav.scrolled .nav-link { color: #001f3f !important; }
+        nav.scrolled #mobile-menu-btn i { color: #001f3f !important; }
+
+        /* Modals Animation */
+        .modal-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+        .modal-visible { visibility: visible; opacity: 1; pointer-events: auto; }
+        #management-content { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Circular Animation Styles */
+#message-overlay { 
+    transition: opacity 0.4s ease, visibility 0.4s; 
+}
+#overlay-bg { 
+    transform-origin: center; 
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+#overlay-content { 
+    transition: opacity 0.3s ease, transform 0.4s ease; 
+}
+
+/* Helping classes for the expansion */
+.navy-bg { background-color: #001f3f; }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navigation (Logo stays visible) -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 py-2 px-6 md:px-12 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="hidden md:flex flex-1 justify-end space-x-10 font-bold text-[11px] uppercase tracking-[0.2em] py-5">
+                <a href="who_we_are.html" class="nav-link text-blue-400">Who We Are</a>
+                <a href="what_we_do.html" class="nav-link hover:opacity-70 transition">What We Do</a>
+                <a href="our_reach.html" class="nav-link hover:opacity-70 transition">Our Reach</a>
+            </div>
+
+            <div id="nav-logo-container" class="flex items-center mx-6 md:mx-12 h-16">
+                <a href="homepage.html" class="flex items-center">
+                    <img src="GDD LOGO ONLY.png" alt="GDD Logo" class="h-10 md:h-12 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden md:flex flex-1 justify-start space-x-14 font-bold text-[11px] uppercase tracking-[0.2em] py-5">
+                <a href="clientele.html" class="nav-link hover:opacity-70 transition">Clientele</a>
+                <a href="careers.html" class="nav-link hover:opacity-70 transition">Careers</a>
+                <a href="gallery.html" class="nav-link hover:opacity-70 transition">Gallery</a>
+            </div>
+
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-btn" class="text-white text-2xl"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="relative pt-48 pb-24 navy-bg text-white text-center">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover opacity-20">
+        </div>
+        <div class="relative z-10 px-6">
+            <h1 class="text-4xl md:text-6xl font-extrabold uppercase tracking-widest mb-4">Who We Are</h1>
+            <div class="w-20 h-1 bg-blue-500 mx-auto"></div>
+        </div>
+    </header>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black navy-text uppercase tracking-tighter mb-6">Our Story</h2>
+                <div class="space-y-6 text-gray-600 leading-relaxed text-lg max-w-4xl mx-auto text-justify">
+                    <p>GDD Documentation Services, Inc. was founded on <span class="font-bold navy-text">April 18, 2013</span>, originally operating as a sole proprietorship. It was duly registered with the Department of Trade and Industry (DTI) to offer specialized documentation and processing services.</p>
+                    <p>As the company grew, it was officially incorporated on <span class="font-bold navy-text">June 13, 2016</span>, and registered with the Securities and Exchange Commission (SEC). GDD was established by professionals with extensive backgrounds in banking, finance, marketing, and IT.</p>
+                    <p>The name <span class="navy-text font-bold">“GDD”</span> holds deep personal significance—derived from the initials of the CEO’s children, symbolizing our core values of trust, commitment, and legacy.</p>
+                </div>
+                
+                <!-- MANAGEMENT BUTTON -->
+                <button id="open-management" class="mt-12 navy-bg text-white px-10 py-4 rounded-sm font-bold tracking-[0.2em] text-xs uppercase hover:bg-blue-600 transition shadow-xl">
+                    Meet the Management
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10">
+            <!-- Mission -->
+            <div class="bg-white p-10 rounded-2xl shadow-sm border-t-4 border-blue-500 text-center">
+                <div class="text-blue-500 text-4xl mb-6"><i class="fa-solid fa-bullseye"></i></div>
+                <h3 class="text-2xl font-black navy-text uppercase mb-4 tracking-tight">Our Mission</h3>
+                <p class="text-gray-600 text-lg italic leading-relaxed">"To provide professional and utmost services in an effective and efficient way that will satisfy every client."</p>
+            </div>
+            <!-- Vision -->
+            <div class="navy-bg p-10 rounded-2xl shadow-xl text-center">
+                <div class="text-blue-400 text-4xl mb-6"><i class="fa-solid fa-eye"></i></div>
+                <h3 class="text-2xl font-black text-white uppercase mb-4 tracking-tight">Our Vision</h3>
+                <p class="text-blue-100 text-lg italic leading-relaxed">"To exceed the expectations of every client by offering outstanding customer service, increased flexibility, and greater value, thus optimizing our people efficiency."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANAGEMENT MODAL -->
+    <div id="management-modal" class="fixed inset-0 z-[110] flex items-center justify-center modal-hidden transition-all duration-300">
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div id="management-content" class="relative z-10 bg-white w-full max-w-2xl mx-4 rounded-lg shadow-2xl overflow-hidden translate-y-10 opacity-0 transition-all duration-500">
+            <div class="p-6 border-b flex justify-between items-center bg-gray-50">
+                <h2 class="text-sm font-black navy-text uppercase tracking-widest">Executive Leadership</h2>
+                <button id="close-management" class="text-gray-400 hover:text-navy-text transition text-2xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-10 text-center">
+                <div class="mb-8">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fa-solid fa-user-tie text-4xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold navy-text uppercase">Board of Directors</h3>
+                    <p class="text-blue-500 text-xs font-bold uppercase tracking-widest mt-1">GDD Documentation Services Inc.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-600">
+                    <div class="p-4 border rounded">Our leadership comprises seasoned experts from the Banking & Finance sectors, ensuring every process meets industry regulatory standards.</div>
+                    <div class="p-4 border rounded">With dedicated heads for Marketing and IT, we leverage technology to provide the speed and efficiency our clients expect.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Footer Section -->
+<footer class="navy-bg text-white py-10 px-6 md:px-12 relative border-t border-blue-900/50">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        
+        <!-- Left: Follow Us -->
+        <div class="flex flex-col items-center md:items-start space-y-3">
+            <h4 class="text-blue-500 font-bold uppercase tracking-widest text-[10px]">Follow Us:</h4>
+            <div class="flex space-x-4 text-xl">
+                <a href="https://www.facebook.com/GDDDocumentationServicesInc" target="_blank" class="text-white hover:text-blue-400 transition">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/gdd-documentation-services-inc./about/" target="_blank" class="text-white hover:text-blue-400 transition">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Center: Company Name (Tightened) -->
+        <div class="text-center">
+            <h4 class="text-blue-500 font-bold uppercase tracking-[0.25em] text-xs md:text-sm leading-tight">
+                GDD Documentation Services <br> Inc.
+            </h4>
+        </div>
+
+        <!-- Right: Copyright & Privacy (Compact) -->
+        <div class="flex flex-col items-center md:items-end space-y-3">
+            <p class="text-[9px] md:text-[10px] uppercase tracking-widest opacity-70">
+                Copyrights @ All Rights Reserved 2024
+            </p>
+            <button id="privacy-link-footer" class="border border-blue-900/60 px-5 py-1.5 text-[9px] uppercase tracking-widest bg-[#001a35] hover:bg-white hover:text-navy-bg transition rounded-sm">
+                Data Privacy Notice
+            </button>
+        </div>
+    </div>
+
+ <!-- Data Privacy Modal Structure -->
+<div id="message-overlay" class="fixed inset-0 z-[120] flex items-center justify-center pointer-events-none invisible opacity-0 transition-all duration-500">
+    <!-- This is the circle that expands to fill the screen -->
+    <div id="overlay-bg" class="absolute inset-0 navy-bg scale-0 rounded-full transition-transform duration-700 ease-in-out"></div>
+    
+    <!-- This is the actual text content -->
+    <div id="overlay-content" class="relative z-10 max-w-2xl p-10 text-center translate-y-12 opacity-0 transition-all duration-500">
+        <i class="fa-solid fa-shield-halved text-blue-400 text-5xl mb-6"></i>
+        <h2 class="text-white text-3xl font-bold uppercase mb-6 tracking-widest">Data Privacy Notice</h2>
+        <p class="text-gray-300 text-sm leading-relaxed mb-8 border-t border-blue-900 pt-6">
+            GDD Documentation Services Inc. ensures that all personal information and documents are processed with strict confidentiality and in compliance with the Data Privacy Act.
+        </p>
+        <button id="close-overlay" class="px-10 py-3 border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white transition rounded-sm text-xs font-bold uppercase tracking-widest">
+            Close Notice
+        </button>
+    </div>
+</div>
+</footer>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script> 
+    <script>
+        const lenis = new Lenis({ duration: 1.2, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Modal Logic
+        const mgmtModal = document.getElementById('management-modal');
+        const mgmtContent = document.getElementById('management-content');
+        
+        document.getElementById('open-management').onclick = () => {
+            lenis.stop();
+            mgmtModal.classList.remove('modal-hidden');
+            mgmtModal.classList.add('modal-visible');
+            setTimeout(() => {
+                mgmtContent.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+        };
+
+        const closeModal = () => {
+            mgmtContent.classList.add('translate-y-10', 'opacity-0');
+            setTimeout(() => {
+                mgmtModal.classList.add('modal-hidden');
+                mgmtModal.classList.remove('modal-visible');
+                lenis.start();
+            }, 300);
+        };
+
+        document.getElementById('close-management').onclick = closeModal;
+        document.getElementById('modal-backdrop').onclick = closeModal;
+        
+
+// 1. The Core Toggle Function
+const togglePrivacyModal = (open) => {
+    const modal = document.getElementById('message-overlay');
+    const bg = document.getElementById('overlay-bg');
+    const content = document.getElementById('overlay-content');
+
+    if (open) {
+        // Prevent background scrolling if using Lenis
+        if (typeof lenis !== 'undefined') lenis.stop(); 
+        
+        modal.classList.remove('invisible', 'pointer-events-none');
+        modal.classList.add('opacity-100');
+        bg.classList.add('scale-[4]'); // Makes the circle big enough to cover the screen
+        content.classList.remove('opacity-0', 'translate-y-12');
+        content.classList.add('opacity-100', 'translate-y-0');
+    } else {
+        content.classList.add('opacity-0', 'translate-y-8');
+        modal.classList.remove('opacity-100');
+        bg.classList.remove('scale-[4]');
+        
+        setTimeout(() => {
+            modal.classList.add('invisible', 'pointer-events-none');
+            if (typeof lenis !== 'undefined') lenis.start();
+        }, 500);
+    }
+};
+
+// 2. Attach Event Listeners
+// Trigger from Footer Button
+const footerPrivacyBtn = document.getElementById('privacy-link-footer');
+if(footerPrivacyBtn) {
+    footerPrivacyBtn.onclick = () => togglePrivacyModal(true);
+}
+
+// Close Button Logic
+document.getElementById('close-overlay').onclick = () => togglePrivacyModal(false);
+
+    </script>
+</body>
+</html>
